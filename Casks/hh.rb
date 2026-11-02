@@ -18,11 +18,13 @@ cask "hh" do
     private
 
     # Homebrew hides HOMEBREW_GITHUB_API_TOKEN while the cask is evaluated,
-    # so read it here, at download time. Fall back to the gh login.
+    # so read it here, at download time. Fall back to the gh login. brew
+    # runs with a trimmed PATH, so look for gh on the user's original one,
+    # and name ::Utils because a cask resolves Utils to Cask::Utils.
     def github_token
       token = ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", nil).presence
-      gh = which("gh")
-      token ||= Utils.popen_read(gh.to_s, "auth", "token").chomp.presence if gh
+      gh = which("gh", ORIGINAL_PATHS)
+      token ||= ::Utils.popen_read(gh.to_s, "auth", "token").chomp.presence if gh
       return token if token
 
       raise CurlDownloadStrategyError,
@@ -30,7 +32,7 @@ cask "hh" do
     end
 
     def asset_id(owner, repo, tag, file, token)
-      json = Utils.safe_popen_read("curl", "--fail", "--silent", "--location",
+      json = ::Utils.safe_popen_read("curl", "--fail", "--silent", "--location",
                                    "--header", "Authorization: token #{token}",
                                    "https://api.github.com/repos/#{owner}/#{repo}/releases/tags/#{tag}")
       asset = JSON.parse(json).fetch("assets").find { |a| a["name"] == file }
@@ -40,28 +42,28 @@ cask "hh" do
     end
   end
 
-  version "1.0.1"
+  version "1.0.2"
 
   on_macos do
     on_arm do
-      sha256 "70d84ac307531eac29220f80e26ea526a0ebb6f6e308100b10595998fb8e89d7"
+      sha256 "af9dd888946d35515a265701affd162857d0682b7aaacc2ca2d748df421fee69"
       url "https://github.com/tspotts/helium-hellbender/releases/download/v#{version}/hh_#{version}_darwin_arm64.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
     end
     on_intel do
-      sha256 "c67e75aa4361d6c70ac80c8cb9a4a786b5f0bb4ecff601a78aa47157a3fdbf59"
+      sha256 "dc4fe7ea115a16a4f3099fb62ec9ff84794600ca99c306d463c917ba854e5de5"
       url "https://github.com/tspotts/helium-hellbender/releases/download/v#{version}/hh_#{version}_darwin_amd64.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
     end
   end
   on_linux do
     on_arm do
-      sha256 "a6128dc3daf3a7481f2c2101199f4a560c9086608f8553cb291314b92f6748f4"
+      sha256 "48ec875559b0e2b9a30b2178e96178afab64d14857b9505765a4f3ce00c3b5e8"
       url "https://github.com/tspotts/helium-hellbender/releases/download/v#{version}/hh_#{version}_linux_arm64.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
     end
     on_intel do
-      sha256 "6a32bb4177afce3016bc9c92ec6d4fb834480fb3fbc97464b344ab7a3115ab6e"
+      sha256 "2985a082705e6ade8df7ce14e908082caca8fe3e9880b7405ad0ec01974538ff"
       url "https://github.com/tspotts/helium-hellbender/releases/download/v#{version}/hh_#{version}_linux_amd64.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
     end
