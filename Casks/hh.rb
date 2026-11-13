@@ -40,28 +40,28 @@ cask "hh" do
     end
   end
 
-  version "1.3.0"
+  version "1.3.1"
 
   on_macos do
     on_arm do
-      sha256 "b0bf74b4d721a975c1bb77510c4c0a11aadfd11360ad7ee2ce0cc823f33baae4"
+      sha256 "d5ee7fb47c2412f582db7405661623632affb0ace09af516d723638fa849f982"
       url "https://github.com/tspotts/helium-hellbender/releases/download/v#{version}/hh_#{version}_darwin_arm64.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
     end
     on_intel do
-      sha256 "d8c1bee1262c7179af9a40b1841d56e10f4470a2acfac16e72d924d5796a2280"
+      sha256 "e8605f0f8ff601b69c76cfb751e2d3e89a84247ae93d4c2a2d3b2e322ca653f5"
       url "https://github.com/tspotts/helium-hellbender/releases/download/v#{version}/hh_#{version}_darwin_amd64.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
     end
   end
   on_linux do
     on_arm do
-      sha256 "4a8f709d1b7d62aa9ae4248efbb418f78879ecc9fbd159c228104747e46582b0"
+      sha256 "d54728f73094de64b97430f9bf3cab7e770b0b5ac5695e5e8d1497875a810342"
       url "https://github.com/tspotts/helium-hellbender/releases/download/v#{version}/hh_#{version}_linux_arm64.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
     end
     on_intel do
-      sha256 "f3dca9795eff87f06ec89d57f90b9775496a934f582c87ae028d37b72dcfab0c"
+      sha256 "a6cc56125f9f2f09bb392ef1348241e6635a0cc151bb69e1bb8c13e9f5870a78"
       url "https://github.com/tspotts/helium-hellbender/releases/download/v#{version}/hh_#{version}_linux_amd64.tar.gz",
         using: GitHubPrivateRepositoryReleaseDownloadStrategy
     end
